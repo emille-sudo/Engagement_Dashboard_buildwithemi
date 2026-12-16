@@ -19,6 +19,6 @@ It answers three questions:
 
 ## How it works
 
-1. `fetch.py` pulls reel data and insights from the official Instagram Graph API, and reads each video's length from its file header.
-2. A gitHub action runs it every hour and publishes the fresh numbers, together with `dashboard.html`, to gitHub pages.
+1. fetch.py pulls reel data and insights from the official Instagram Graph API, and reads each video's length from its file header.
+2. A gitHub action runs it every hour and publishes the fresh numbers, together with dashboard.html, to gitHub pages.
 3. The open dashboard checks for new data every 5 minutes, so it stays live without reloading.
