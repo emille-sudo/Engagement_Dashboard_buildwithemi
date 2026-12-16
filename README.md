@@ -2,7 +2,7 @@
 
 An auto-updating, interactive dashboard turning audience engagement data into practical posting recommendations.
 
-**[Click link here to view →](https://emille-sudo.github.io/Engagement_Dashboard_buildwithemi/)**
+**[Click here to view](https://emille-sudo.github.io/Engagement_Dashboard_buildwithemi/)**
 
 It answers three questions:
 
