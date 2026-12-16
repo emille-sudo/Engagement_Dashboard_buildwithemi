@@ -1,0 +1,54 @@
+name: Update dashboard
+
+# Runs every hour (GitHub may start it a few minutes late), and can also be run
+# by hand from the Actions tab with "Run workflow".
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Keep fetch.py's cache between runs, so video lengths and older reels'
+      # insights aren't re-downloaded every hour.
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache.json
+          key: ig-cache-${{ github.run_id }}
+          restore-keys: ig-cache-
+
+      - name: Fetch Instagram data
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python3 fetch.py
+
+      - name: Build site
+        run: |
+          mkdir -p _site/data
+          cp dashboard.html index.html _site/
+          cp data/data.js _site/data/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
