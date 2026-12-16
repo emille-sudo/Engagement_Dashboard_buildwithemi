@@ -10,14 +10,14 @@ It answers three questions:
 - **How long should my videos be?** Performance by video duration.
 - **How often should I post?** Performance by how many hours passed since the previous reel.
 
-# Features
+## Features
 
 - **Six engagement metrics:** Switch between views, likes, follows, shares, comments and saves. 
 - **Recommendations:** the best performing posting time, video length/posting gap, compared with account's average.
 - **Outlier toggle:** uses 1.5× IQR rule to hide viral outliers; a single breakout reel won't skew the averages.
 - **Hover details:** see the exact average and how many reels sit behind every point.
 
-# How it works
+## How it works
 
 1. `fetch.py` pulls reel data and insights from the official Instagram Graph API, and reads each video's length from its file header.
 2. A GitHub Action runs it every hour and publishes the fresh numbers, together with `dashboard.html`, to GitHub Pages.
