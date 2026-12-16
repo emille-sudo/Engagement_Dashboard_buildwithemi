@@ -1,4 +1,4 @@
-# Engagement Dashboard · @buildwithemi
+# Engagement Dashboard for @buildwithemi
 
 An auto-updating, interactive dashboard turning audience engagement data into practical posting recommendations.
 
